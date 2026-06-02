@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <title>Ejercicio 2 Propuesto - Taquigrafía Desafiante</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #f9f9f9; }
+
+    /*
+      Requisitos:
+        - Margen superior:  50px
+        - Márgenes laterales (izq y der): 25px
+        - Margen inferior:  0px
+      Solución taquigráfica con 3 valores:
+        margin: 50px 25px 0px;
+        → Top=50px, Right=Left=25px, Bottom=0px
+      Se necesitan OBLIGATORIAMENTE 3 valores porque
+      top ≠ bottom y right = left.
+    */
+    p.desafio {
+      margin: 50px 25px 0px;
+      border: 2px dashed #e74c3c;
+      background-color: #fef9e7;
+      padding: 10px;
+    }
+
+    .explicacion {
+      background-color: #d1ecf1;
+      border: 1px solid #bee5eb;
+      padding: 10px;
+      margin: 10px 0;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="explicacion">
+    <strong>Respuesta:</strong> Se necesitan <strong>3 valores</strong>
+    obligatoriamente:<br>
+    <code>margin: 50px 25px 0px;</code><br>
+    → Top=50px | Right=Left=25px | Bottom=0px
+  </div>
+
+  <p class="desafio">
+    Este párrafo usa <code>margin: 50px 25px 0px</code>.<br>
+    Margen superior 50px, laterales 25px, inferior 0px.
+  </p>
+</body>
+</html>

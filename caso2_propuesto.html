@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <title>Caso 2 Propuesto - Transición de Estados (outset vs inset)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 40px;
+      background-color: #f0f0f0;
+      text-align: center;
+    }
+
+    h2 { color: #2c3e50; }
+
+    /*
+      Estado inicial: outset → relieve exterior (botón "elevado")
+      Al pasar el mouse: inset → relieve interior (botón "hundido" / presionado)
+    */
+    .btn-interactivo {
+      border-style: outset;   /* Estado inicial: relieve exterior */
+      border-width: 6px;
+      border-color: #e74c3c;
+      padding: 14px 32px;
+      background-color: #e74c3c;
+      color: white;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      margin: 20px;
+      transition: background-color 0.1s;
+    }
+
+    .btn-interactivo:hover {
+      border-style: inset;    /* Al hacer hover: relieve interior (hundido) */
+      background-color: #c0392b;
+    }
+
+    .btn-interactivo:active {
+      border-style: inset;
+      background-color: #96281b;
+    }
+
+    /* Documentación visual de los dos estados */
+    .estados {
+      display: inline-block;
+      margin: 10px;
+      text-align: center;
+    }
+
+    .demo-outset {
+      border-style: outset;
+      border-width: 6px;
+      border-color: #3498db;
+      padding: 12px 24px;
+      background-color: #3498db;
+      color: white;
+      font-size: 14px;
+    }
+
+    .demo-inset {
+      border-style: inset;
+      border-width: 6px;
+      border-color: #3498db;
+      padding: 12px 24px;
+      background-color: #2980b9;
+      color: white;
+      font-size: 14px;
+    }
+
+    .etiqueta { font-size: 12px; color: #555; margin-top: 6px; }
+
+    .separador {
+      border: none;
+      border-top: 1px solid #ccc;
+      margin: 30px auto;
+      max-width: 500px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Transición outset → inset con :hover</h2>
+
+  <p>Pasa el mouse sobre el botón para ver el efecto:</p>
+  <button class="btn-interactivo">¡Presióname!</button>
+
+  <hr class="separador">
+
+  <p><strong>Documentación de los dos estados:</strong></p>
+
+  <div class="estados">
+    <div class="demo-outset">outset</div>
+    <div class="etiqueta">Estado normal<br>(relieve exterior)</div>
+  </div>
+
+  <div class="estados">
+    <div class="demo-inset">inset</div>
+    <div class="etiqueta">Estado hover<br>(relieve interior)</div>
+  </div>
+</body>
+</html>

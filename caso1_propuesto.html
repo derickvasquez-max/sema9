@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <title>Caso 1 Propuesto - Menú con float: left</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background-color: #ecf0f1; }
+
+    /*
+      Técnica float: left para compatibilidad con navegadores antiguos.
+      Se requiere clearfix para evitar que el contenido siguiente
+      "suba" al nivel del menú flotante.
+    */
+
+    /* Contenedor del menú con clearfix */
+    .barra-nav {
+      background-color: #2c3e50;
+      padding: 8px 16px;
+      /* clearfix: evita el colapso del contenedor cuando los hijos son float */
+      overflow: hidden; /* Método 1: overflow hidden activa BFC */
+    }
+
+    /* Alternativa clearfix con pseudo-elemento (Método 2, más robusto) */
+    .clearfix::after {
+      content: "";
+      display: table;
+      clear: both;
+    }
+
+    .item-menu-float {
+      float: left;           /* Flotar a la izquierda para alinear horizontalmente */
+      width: 120px;
+      padding: 10px;
+      background-color: #34495e;
+      color: white;
+      text-align: center;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .item-menu-float:hover {
+      background-color: #e67e22;
+    }
+
+    /* Contenido que sigue al menú */
+    .contenido {
+      padding: 20px;
+      /* clear: both; evita que este div suba al nivel de los flotantes */
+      clear: both;
+    }
+
+    .nota-tecnica {
+      background-color: #fef9e7;
+      border-left: 4px solid #f39c12;
+      padding: 12px;
+      font-size: 13px;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Método 1: overflow: hidden en el contenedor -->
+  <div class="barra-nav">
+    <div class="item-menu-float">Inicio</div>
+    <div class="item-menu-float">Servicios</div>
+    <div class="item-menu-float">Contacto</div>
+    <!-- Sin clearfix, el contenedor colapsaría a 0px de altura -->
+  </div>
+
+  <div class="contenido">
+    <p>✅ El contenido aparece correctamente debajo del menú gracias al clearfix.</p>
+    <p>Sin la técnica clearfix o <code>overflow: hidden</code>, este párrafo
+    subiría al nivel del menú flotante, rompiendo el diseño.</p>
+
+    <div class="nota-tecnica">
+      <strong>Medidas anti-colapso utilizadas:</strong><br>
+      1. <code>overflow: hidden</code> en <code>.barra-nav</code> — activa un
+         nuevo Bloque de Contexto de Formato (BFC), conteniendo los flotantes.<br>
+      2. Alternativa: pseudo-elemento <code>.clearfix::after { clear: both; }</code>
+         aplicado al contenedor del menú.<br>
+      3. Alternativa: <code>clear: both</code> en el primer elemento que sigue al menú.
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <title>Ejercicio 2 Resuelto - Taquigrafiado de Márgenes</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #f0f0f0; }
+
+    /* 4 valores: Top, Right, Bottom, Left */
+    .caja-margin-4 {
+      margin: 10px 40px 20px 80px;
+      border: 1px solid black;
+      background-color: #cce5ff;
+      padding: 10px;
+    }
+
+    /* 3 valores: Top, (Right=Left), Bottom */
+    .caja-margin-3 {
+      margin: 30px 60px 15px;
+      border: 1px solid green;
+      background-color: #d4edda;
+      padding: 10px;
+    }
+
+    /* 2 valores: (Top=Bottom), (Right=Left) */
+    .caja-margin-2 {
+      margin: 20px 50px;
+      border: 1px solid purple;
+      background-color: #e8d5f5;
+      padding: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="caja-margin-4">
+    <strong>4 valores:</strong> margin: 10px 40px 20px 80px<br>
+    (Top=10, Right=40, Bottom=20, Left=80)
+  </div>
+
+  <div class="caja-margin-3">
+    <strong>3 valores:</strong> margin: 30px 60px 15px<br>
+    (Top=30, Right=Left=60, Bottom=15)
+  </div>
+
+  <div class="caja-margin-2">
+    <strong>2 valores:</strong> margin: 20px 50px<br>
+    (Top=Bottom=20, Right=Left=50)
+  </div>
+</body>
+</html>

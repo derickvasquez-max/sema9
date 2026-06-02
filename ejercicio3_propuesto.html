@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <title>Ejercicio 3 Propuesto - Centrado Vertical y Horizontal</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #f0f4f8; padding: 20px; }
+
+    /*
+      margin: auto en elementos de bloque con width Y height fijos:
+      - Horizontalmente: SÍ se centra (el espacio horizontal sobrante se reparte).
+      - Verticalmente: NO se centra (margin: auto en top/bottom = 0px en flujo normal).
+      Para centrado vertical real se necesita Flexbox o position absolute.
+    */
+    .caja-auto {
+      width: 250px;
+      height: 250px;
+      margin: auto;          /* Solo centra horizontalmente */
+      background-color: #aed6f1;
+      border: 2px solid #2980b9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .conclusion {
+      background-color: #fef9e7;
+      border-left: 4px solid #f39c12;
+      padding: 12px;
+      margin: 20px auto;
+      max-width: 500px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="caja-auto">
+    <p><strong>250px × 250px</strong><br>Centrado solo horizontalmente con margin: auto</p>
+  </div>
+
+  <div class="conclusion">
+    <strong>Conclusión:</strong> <code>margin: auto</code> con <code>width</code> fijo
+    centra el bloque <strong>horizontalmente</strong>, pero <strong>NO verticalmente</strong>
+    en el flujo normal HTML. Los márgenes top/bottom en <code>auto</code> se resuelven
+    como <code>0px</code>. Para centrar verticalmente se requiere
+    <code>flexbox</code>, <code>grid</code> o <code>position: absolute</code>.
+  </div>
+</body>
+</html>

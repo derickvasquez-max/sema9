@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <meta charset="UTF-8">
+  <title>Proyecto 2 - Blog de Dos Columnas</title>
+  <style>
+    /* Reset básico */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f9;
+      padding: 20px;
+      color: #333;
+    }
+
+    /* 1. Contenedor principal: max 800px, centrado con márgenes dinámicos */
+    .contenedor-blog {
+      max-width: 800px;
+      margin: 30px auto;
+      background-color: #fff;
+      padding: 20px;
+      border: 1px solid #ddd;
+    }
+
+    .contenedor-blog h1 {
+      text-align: center;
+      color: #2c3e50;
+      margin-bottom: 20px;
+      border-bottom: 2px solid #2c3e50;
+      padding-bottom: 10px;
+    }
+
+    /* Clearfix para el contenedor de artículos */
+    .fila-articulos::after {
+      content: "";
+      display: table;
+      clear: both;
+    }
+
+    /*
+      3. Dos artículos en paralelo (48% cada uno) con inline-block.
+      4. Borde sólido 1px, padding 15px, margen lateral para separación.
+    */
+    .articulo {
+      display: inline-block;
+      width: 48%;
+      vertical-align: top;
+      border: 1px solid #aaa;
+      padding: 15px;
+      margin: 0 1% 15px 0;
+      background-color: #fafafa;
+    }
+
+    .articulo:last-child {
+      margin-right: 0;
+    }
+
+    .articulo h2 {
+      font-size: 16px;
+      color: #2c3e50;
+      margin-bottom: 8px;
+    }
+
+    .articulo p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #555;
+    }
+
+    /* 5. Detalle inline: fecha con span destacado */
+    .fecha-publicacion {
+      color: #e67e22;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Contenedor principal -->
+  <div class="contenedor-blog">
+    <h1>Blog de Diseño Web</h1>
+
+    <!-- 2. Estructura interna con dos artículos -->
+    <div class="fila-articulos">
+
+      <!-- Artículo 1 -->
+      <article class="articulo">
+        <h2>Fundamentos del Modelo de Cajas</h2>
+        <p>
+          Publicado el <span class="fecha-publicacion">01 de junio, 2026</span>.
+          El modelo de cajas CSS define cómo se renderizan los elementos:
+          cada caja tiene contenido, padding, borde y margen. Comprender
+          este modelo es esencial para dominar cualquier maquetación web.
+        </p>
+      </article>
+
+      <!-- Artículo 2 -->
+      <article class="articulo">
+        <h2>Display: Block vs Inline</h2>
+        <p>
+          Publicado el <span class="fecha-publicacion">02 de junio, 2026</span>.
+          Los elementos de bloque ocupan todo el ancho disponible,
+          mientras que los inline conviven dentro del mismo flujo de texto.
+          Conocer su diferencia es clave para estructurar correctamente una página.
+        </p>
+      </article>
+
+    </div><!-- fin fila-articulos -->
+  </div><!-- fin contenedor-blog -->
+
+</body>
+</html>

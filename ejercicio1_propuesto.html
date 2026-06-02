@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <title>Ejercicio 1 Propuesto - Inversión y Restricción Estructural</title>
+  <style>
+    /* Elemento inline con bordes para visualizar */
+    .contenedor-inline {
+      border: 3px solid orange;
+      color: darkred;
+    }
+    /* Elemento bloque colocado "dentro" del inline (comportamiento anómalo) */
+    .bloque-anomalo {
+      border: 3px solid green;
+      background-color: #d4edda;
+      margin: 5px 0;
+    }
+    /* Otro bloque dentro del inline */
+    .bloque-h2 {
+      border: 3px solid purple;
+      background-color: #e8d5f5;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    .nota {
+      background-color: #fff3cd;
+      border: 1px solid #ffc107;
+      padding: 10px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="nota">
+    <strong>Nota:</strong> Los navegadores modernos corrigen automáticamente
+    el árbol DOM al colocar bloques dentro de inline. Observa cómo el
+    &lt;span&gt; se "rompe" para dar paso a los elementos de bloque.
+  </div>
+
+  <!-- Intento de colocar bloques dentro de un span (elemento inline) -->
+  <span class="contenedor-inline">
+    Inicio del span (inline) —
+    <div class="bloque-anomalo">
+      ← Este DIV está dentro del SPAN: el navegador rompe el flujo inline
+    </div>
+    <h2 class="bloque-h2">← Este H2 también rompe el span inline</h2>
+    — Fin del span (inline)
+  </span>
+
+  <p style="margin-top: 30px;">
+    Párrafo normal después del experimento. El span quedó fragmentado
+    por los elementos de bloque incrustados incorrectamente.
+  </p>
+</body>
+</html>

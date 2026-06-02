@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <title>Ejercicio 4 Resuelto - Colapso Interno sin Rellenos</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+
+    .caja-sin-padding {
+      border: 3px double #333;
+      padding: 0px; /* El texto se pega agresivamente al borde */
+      background-color: #fde8e8;
+      margin-bottom: 20px;
+    }
+
+    .caja-con-padding {
+      border: 3px double #333;
+      padding: 20px 40px; /* Superior/Inferior, Izquierda/Derecha */
+      background-color: #e8fde8;
+    }
+
+    h4 { margin: 0 0 8px 0; color: #555; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <h4>SIN padding (0px) — texto pegado al borde:</h4>
+  <div class="caja-sin-padding">
+    Este texto no tiene relleno interno. Los caracteres chocan directamente contra el borde exterior, dificultando la lectura.
+  </div>
+
+  <h4>CON padding (20px 40px) — texto con espacio interno:</h4>
+  <div class="caja-con-padding">
+    Este texto tiene padding: 20px arriba/abajo y 40px izquierda/derecha. El contenido respira y mejora la legibilidad considerablemente.
+  </div>
+</body>
+</html>
